@@ -1,0 +1,83 @@
+---
+name: Sync fork with upstream
+
+# Keeps the fork in sync with cvmfs/cvmfs:
+#   1. devel is rebased onto upstream devel (a plain fast-forward as long as
+#      the fork carries no commits of its own there);
+#   2. local-ci-jobs (the fork's default branch, home of this workflow) is
+#      rebased onto the freshly synced devel.
+# Both are pushed with --force-with-lease. On a rebase conflict the affected
+# branch is left untouched and the job fails.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read   # GITHUB_TOKEN only checks out; pushes use SYNC_TOKEN
+
+concurrency:
+  group: sync-fork
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: https://github.com/cvmfs/cvmfs.git
+  BRANCH: devel
+  LOCAL_BRANCH: local-ci-jobs
+
+jobs:
+  sync:
+    # Never run in the upstream repository itself
+    if: github.repository != 'cvmfs/cvmfs'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ env.BRANCH }}
+          fetch-depth: 0   # all branches, full history
+          persist-credentials: false
+
+      - name: Rebase onto upstream and push
+        env:
+          REPO: ${{ github.repository }}
+          SYNC_TOKEN: ${{ secrets.SYNC_TOKEN }}
+        run: |
+          set -u
+          if [ -z "$SYNC_TOKEN" ]; then
+            echo "::error title=Missing secret::add a SYNC_TOKEN repository secret (PAT with Contents + Workflows write)"
+            exit 1
+          fi
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          # sync <branch> <onto>: rebase origin/<branch> onto <onto> and push
+          sync() {
+            local branch=$1 onto=$2 old
+            if ! old=$(git rev-parse -q --verify "refs/remotes/origin/${branch}"); then
+              echo "::error title=Sync failed::branch ${branch} does not exist in the fork"
+              return 1
+            fi
+            git checkout -q --detach "$old" || return 1
+            if ! git rebase "$onto"; then
+              git rebase --abort || true
+              echo "::error title=Sync failed::rebase conflict on ${branch}, resolve manually"
+              return 1
+            fi
+            if [ "$(git rev-parse HEAD)" = "$old" ]; then
+              echo "${branch} already up to date"
+            elif git push --force-with-lease="refs/heads/${branch}:${old}" \
+                   "https://x-access-token:${SYNC_TOKEN}@github.com/${REPO}.git" \
+                   "HEAD:refs/heads/${branch}"; then
+              echo "${branch} synced"
+            else
+              echo "::error title=Sync failed::push of ${branch} rejected (check SYNC_TOKEN permissions/expiry, or a concurrent push)"
+              return 1
+            fi
+          }
+
+          git fetch --no-tags "$UPSTREAM" "$BRANCH" || exit 1
+          upstream_tip=$(git rev-parse FETCH_HEAD)
+
+          sync "$BRANCH" "$upstream_tip" || exit 1
+          devel_tip=$(git rev-parse HEAD)
+          sync "$LOCAL_BRANCH" "$devel_tip" || exit 1
