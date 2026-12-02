@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 968 166" width="968" height="166" role="img" aria-label="Time in the FUSE handler for a cold open, a warm open and a close, to one scale."><title>Time in the FUSE handler for a cold open, a warm open and a close, to one scale.</title><style>
+.bg { fill: #fcfcfb; stroke: #e4e4e2; }
+.f-c1 { fill: #2a78d6; } .f-c2 { fill: #eb6834; } .f-c3 { fill: #1baf7a; }
+.f-c4 { fill: #eda100; } .f-ext { fill: #8f8d86; }
+.grid { stroke: #e1e0d9; stroke-width: 1; }
+.tick { font: 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #6f6d67; }
+.lane { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #0b0b0b; }
+.lane-sub { font: 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #6f6d67; }
+.lbl { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #52514e; paint-order: stroke; stroke: #fcfcfb;
+       stroke-width: 3px; stroke-linejoin: round; }
+.leg { font: 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #52514e; }
+.wait { fill-opacity: .20; }
+.arr { stroke: #52514e; stroke-width: 1.4; fill: none; }
+.arr-head { fill: #52514e; }
+.badge { fill: #fcfcfb; stroke: #52514e; stroke-width: 1.2; }
+.badge-t { font: 600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #0b0b0b; }
+.brk { stroke: #c3c2b7; stroke-width: 1.2; fill: none; }
+.sc-name { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #0b0b0b; }
+.sc-sub { font: 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #6f6d67; }
+.sc-val { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #0b0b0b; }
+@media (prefers-color-scheme: dark) {
+.bg { fill: #1a1a19; stroke: #333331; }
+.f-c1 { fill: #3987e5; } .f-c2 { fill: #d95926; } .f-c3 { fill: #199e70; }
+.f-c4 { fill: #c98500; } .f-ext { fill: #7b7972; }
+.grid { stroke: #2c2c2a; stroke-width: 1; }
+.tick { font: 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #9a988f; }
+.lane { font: 600 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #f0efec; }
+.lane-sub { font: 10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #9a988f; }
+.lbl { font: 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #c3c2b7; paint-order: stroke; stroke: #1a1a19;
+       stroke-width: 3px; stroke-linejoin: round; }
+.leg { font: 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #c3c2b7; }
+.wait { fill-opacity: .28; }
+.arr { stroke: #c3c2b7; stroke-width: 1.4; fill: none; }
+.arr-head { fill: #c3c2b7; }
+.badge { fill: #1a1a19; stroke: #c3c2b7; stroke-width: 1.2; }
+.badge-t { font: 600 10px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #f0efec; }
+.brk { stroke: #383835; stroke-width: 1.2; fill: none; }
+.sc-name { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #f0efec; }
+.sc-sub { font: 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; fill: #9a988f; }
+.sc-val { font: 500 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #f0efec; }
+}</style><rect class="bg" x="-13.5" y="-13.5" width="967" height="165" rx="10"/><text class="sc-name" x="0" y="12">Cold open</text><text class="sc-sub" x="0" y="27">object not in the cache</text><rect class="f-c1" x="170.0" y="3" width="136.7" height="18" rx="3"/><rect class="f-c1 wait" x="308.7" y="3" width="365.6" height="18" rx="3"/><rect class="f-c1" x="676.3" y="3" width="4.9" height="18" rx="3"/><rect class="f-c1 wait" x="683.2" y="3" width="12.0" height="18" rx="3"/><rect class="f-c1" x="697.2" y="3" width="23.2" height="18" rx="3"/><text class="sc-val" x="730.4" y="16">3.66 ms</text><text class="sc-name" x="0" y="52">Warm open</text><text class="sc-sub" x="0" y="67">object in the cache</text><rect class="f-c1" x="170.0" y="43" width="40.9" height="18" rx="3"/><text class="sc-val" x="220.9" y="56">0.27 ms</text><text class="sc-name" x="0" y="92">Close</text><text class="sc-sub" x="0" y="107">release of the descriptor</text><rect class="f-c1" x="170.0" y="83" width="9.3" height="18" rx="3"/><text class="sc-val" x="189.3" y="96">0.06 ms</text><rect class="f-c1" x="170" y="121" width="18" height="10" rx="3"/><text class="leg" x="194" y="130">on CPU</text><rect class="f-c1 wait" x="260" y="121" width="18" height="10" rx="3"/><text class="leg" x="284" y="130">blocked</text></svg>
